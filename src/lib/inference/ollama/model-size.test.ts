@@ -87,6 +87,10 @@ describe("probeRegistrySize", () => {
     expect(probeRegistrySize("qwen3.5:9b", captureReturning("not-json"))).toBeNull();
   });
 
+  it.each(["null", "[]", "42"])("returns null when the manifest body is %s", (body) => {
+    expect(probeRegistrySize("qwen3.5:9b", captureReturning(body))).toBeNull();
+  });
+
   it("returns null when the manifest has no layers array", () => {
     expect(probeRegistrySize("qwen3.5:9b", captureReturning("{}"))).toBeNull();
   });

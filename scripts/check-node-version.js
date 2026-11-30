@@ -40,15 +40,18 @@ const minMinor = parseInt(match[2], 10);
 const minPatch = parseInt(match[3], 10);
 
 const current = process.versions.node;
-const currentMatch = /(\d+)\.(\d+)\.(\d+)/.exec(current);
+const currentMatch = /^(\d+)\.(\d+)\.(\d+)(-.+)?$/.exec(current);
 if (!currentMatch) {
   process.exit(0);
 }
 const currentMajor = parseInt(currentMatch[1], 10);
 const currentMinor = parseInt(currentMatch[2], 10);
 const currentPatch = parseInt(currentMatch[3], 10);
+// The engines range excludes prereleases such as release candidates and nightlies.
+const prerelease = Boolean(currentMatch[4]);
 
 const tooOld =
+  prerelease ||
   currentMajor < minMajor ||
   (currentMajor === minMajor && currentMinor < minMinor) ||
   (currentMajor === minMajor && currentMinor === minMinor && currentPatch < minPatch);
